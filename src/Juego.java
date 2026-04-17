@@ -60,39 +60,32 @@ class Juego{
     }
 
     private boolean filaCompleta(int fila) {
-        int contadorX = 0;
-        int contadorO = 0;
-        for (int i = 0; i < 7; i++) { // Forzamos a revisar las 7 columnas
-            if (tableroOriginal[fila][i] == 'X') {
-                contadorX++;
-                contadorO = 0;
-            } else if (tableroOriginal[fila][i] == 'O') {
-                contadorO++;
-                contadorX = 0;
+        // Obtenemos la ficha de quien acaba de poner
+        char fichaReferencia = (turno % 2 == 0) ? J1.getFICHA() : J2.getFICHA();
+        int contador = 0;
+
+        for (int i = 0; i < 7; i++) {
+            if (tableroOriginal[fila][i] == fichaReferencia) {
+                contador++;
             } else {
-                contadorX = 0;
-                contadorO = 0;
+                contador = 0; // Se rompe la racha
             }
-            if (contadorX >= 4 || contadorO >= 4) return true;
+            if (contador >= 4) return true;
         }
         return false;
     }
 
     private boolean columnaCompleta(int columna) {
-        int contadorX = 0;
-        int contadorO = 0;
-        for (int i = 0; i < 6; i++) { // Forzamos a revisar las 6 filas
-            if (tableroOriginal[i][columna] == 'X') {
-                contadorX++;
-                contadorO = 0;
-            } else if (tableroOriginal[i][columna] == 'O') {
-                contadorO++;
-                contadorX = 0;
+        char fichaReferencia = (turno % 2 == 0) ? J1.getFICHA() : J2.getFICHA();
+        int contador = 0;
+
+        for (int i = 0; i < 6; i++) {
+            if (tableroOriginal[i][columna] == fichaReferencia) {
+                contador++;
             } else {
-                contadorX = 0;
-                contadorO = 0;
+                contador = 0;
             }
-            if (contadorX >= 4 || contadorO >= 4) return true;
+            if (contador >= 4) return true;
         }
         return false;
     }
